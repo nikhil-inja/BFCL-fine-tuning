@@ -15,15 +15,19 @@ venv/
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
 
-# Large / regenerable artifacts (keep samples + meta only)
+# Regenerable / local-only (samples + meta stay under data/)
 data/*.jsonl
 !data/samples/
+
+# Do not commit training intermediates / optimizer states
+**/optimizer.pt
+**/rng_state.pth
+**/scheduler.pt
+**/checkpoint-*/
 checkpoints/
-*.safetensors
-*.bin
+
+# Binary formats outside artifacts (artifacts are LFS-tracked explicitly)
 *.gguf
-*.pt
-*.pth
 
 # OS / editor
 .DS_Store

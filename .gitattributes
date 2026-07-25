@@ -1,0 +1,5 @@
+# Git LFS for weights and large training dumps
+artifacts/**/*.safetensors filter=lfs diff=lfs merge=lfs -text
+artifacts/**/*.bin filter=lfs diff=lfs merge=lfs -text
+artifacts/**/*.jsonl filter=lfs diff=lfs merge=lfs -text
+artifacts/**/*.pt filter=lfs diff=lfs merge=lfs -text

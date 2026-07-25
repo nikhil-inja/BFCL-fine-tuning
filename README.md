@@ -67,10 +67,20 @@ docs/
 
 Raw BFCL CSVs and per-example score JSONs live under `results/raw/score_*`.
 
+## Artifacts (weights + full JSONLs)
+
+Stored under [`artifacts/`](artifacts/) via **Git LFS** (see [`artifacts/README.md`](artifacts/README.md)):
+
+- Final LoRA adapters (FunctionGemma skill/failmode, Qwen C1 + C2)
+- FunctionGemma full-FT checkpoint (cautionary — BFCL regression)
+- Full training JSONLs (skill, failmode, Qwen multi-turn, etc.)
+
+Base models are **not** included — download from Hugging Face. Clone with `git lfs install` first.
+
 ## What is *not* in this repo
 
-- Full model weights / LoRA adapters (large; pod checkpoint trees were empty shells at pull time)
-- Full training JSONL files (tens of MB each) — **samples + generators** are included so data can be regenerated
+- Base model weights (FunctionGemma / Qwen from Hub)
+- Intermediate `checkpoint-*` folders and optimizer states
 - SSH keys, API tokens, or RunPod credentials
 
 ## Related upstream

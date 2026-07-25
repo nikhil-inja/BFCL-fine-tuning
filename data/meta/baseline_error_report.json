@@ -1,0 +1,1048 @@
+{
+  "score_dir": "/workspace/gorilla/berkeley-function-call-leaderboard/score_baseline",
+  "n_correct_rows": 0,
+  "n_fail_rows": 1456,
+  "error_type_counts": {
+    "value_error:string": 412,
+    "multiple_function_checker:wrong_count": 264,
+    "parallel_function_checker_no_order:cannot_find_match": 161,
+    "value_error:others": 122,
+    "simple_function_checker:wrong_func_name": 118,
+    "parallel_function_checker_no_order:wrong_count": 105,
+    "simple_function_checker:missing_optional": 96,
+    "simple_function_checker:wrong_count": 60,
+    "simple_function_checker:missing_required": 39,
+    "type_error:simple": 25,
+    "value_error:list/tuple": 24,
+    "simple_function_checker:unexpected_param": 17,
+    "type_error:nested": 8,
+    "value_error:dict_key": 3,
+    "value_error:list_dict_count": 1,
+    "value_error:dict_value": 1
+  },
+  "category_error_counts": {
+    "live_multiple::value_error:string": 275,
+    "live_multiple::multiple_function_checker:wrong_count": 243,
+    "live_multiple::simple_function_checker:wrong_func_name": 117,
+    "parallel_multiple::parallel_function_checker_no_order:cannot_find_match": 87,
+    "parallel::parallel_function_checker_no_order:cannot_find_match": 74,
+    "live_simple::value_error:string": 68,
+    "live_multiple::simple_function_checker:missing_optional": 60,
+    "parallel::parallel_function_checker_no_order:wrong_count": 53,
+    "parallel_multiple::parallel_function_checker_no_order:wrong_count": 52,
+    "live_multiple::value_error:others": 51,
+    "live_simple::simple_function_checker:wrong_count": 50,
+    "simple_python::value_error:string": 47,
+    "simple_python::value_error:others": 40,
+    "multiple::value_error:string": 22,
+    "multiple::multiple_function_checker:wrong_count": 21,
+    "live_multiple::simple_function_checker:missing_required": 19,
+    "simple_python::simple_function_checker:missing_optional": 18,
+    "multiple::value_error:others": 16,
+    "live_simple::value_error:others": 15,
+    "live_multiple::simple_function_checker:unexpected_param": 14,
+    "live_simple::type_error:simple": 12,
+    "simple_python::simple_function_checker:missing_required": 11,
+    "live_simple::simple_function_checker:missing_optional": 10,
+    "simple_python::simple_function_checker:wrong_count": 10,
+    "live_simple::simple_function_checker:missing_required": 9,
+    "multiple::simple_function_checker:missing_optional": 8,
+    "live_multiple::value_error:list/tuple": 7,
+    "simple_python::type_error:simple": 7,
+    "multiple::value_error:list/tuple": 6,
+    "simple_python::type_error:nested": 6,
+    "simple_python::value_error:list/tuple": 6,
+    "live_simple::value_error:list/tuple": 5,
+    "multiple::type_error:simple": 4,
+    "live_simple::value_error:dict_key": 3,
+    "live_multiple::type_error:simple": 2,
+    "live_simple::type_error:nested": 2,
+    "simple_python::simple_function_checker:unexpected_param": 2,
+    "live_multiple::value_error:list_dict_count": 1,
+    "multiple::simple_function_checker:wrong_func_name": 1,
+    "multiple::simple_function_checker:unexpected_param": 1,
+    "simple_python::value_error:dict_value": 1
+  },
+  "training_priorities": [
+    {
+      "error_type": "simple_function_checker:wrong_func_name",
+      "skill": "multiple / tool selection",
+      "count": 118
+    },
+    {
+      "error_type": "multiple_function_checker:wrong_count",
+      "skill": "parallel count / multi-call",
+      "count": 264
+    },
+    {
+      "error_type": "parallel_function_checker_no_order:wrong_count",
+      "skill": "parallel count",
+      "count": 105
+    },
+    {
+      "error_type": "simple_function_checker:missing_required",
+      "skill": "required args",
+      "count": 39
+    },
+    {
+      "error_type": "simple_function_checker:unexpected_param",
+      "skill": "optional_discipline / no invented args",
+      "count": 17
+    },
+    {
+      "error_type": "type_error:simple",
+      "skill": "type fidelity (number vs string)",
+      "count": 25
+    },
+    {
+      "error_type": "value_error:string",
+      "skill": "exact value copy from user text",
+      "count": 412
+    }
+  ],
+  "samples": {
+    "value_error:string": [
+      {
+        "id": "live_multiple_3-2-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'loc': 'Paris, France'. Expected one of ['Ha Noi, Vietnam']. Case insensitive."
+        ],
+        "error_type": "value_error:string",
+        "prompt_user": "Get weather of Ha Noi for me"
+      },
+      {
+        "id": "live_multiple_5-3-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'location': 'Shanghai'. Expected one of ['Shanghai, China']. Case insensitive."
+        ],
+        "error_type": "value_error:string",
+        "prompt_user": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+      },
+      {
+        "id": "live_multiple_7-3-2",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'base_branch': 'main'. Expected one of ['master']. Case insensitive."
+        ],
+        "error_type": "value_error:string",
+        "prompt_user": "\u6211\u60f3\u5728 mbox \u7cfb\u7edf\u4e2d\u521b\u5efa\u4e00\u4e2a\u65b0\u7684\u5de5\u4f5c\u7a7a\u95f4\uff0c\u57fa\u4e8e git \u4ed3\u5e93\u7684 master \u5206\u652f\u3002\u5de5\u4f5c\u7a7a\u95f4\u7684\u540d\u5b57\u53eb\u505a 'DevelopersHub'\u3002"
+      },
+      {
+        "id": "live_multiple_10-4-2",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'command': 'start'. Expected one of ['\ub2e4\uc6a9\ub3c4\uc2e4, \ud1b5\ub3cc\uc774, \uc911\uc9c0']. Case insensitive."
+        ],
+        "error_type": "value_error:string",
+        "prompt_user": "Could you stop the washing machine in the utility room?"
+      },
+      {
+        "id": "live_multiple_46-18-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'color': 'blue'. Expected one of ['', 'any']. Case insensitive."
+        ],
+        "error_type": "value_error:string",
+        "prompt_user": "When will size 40 be ready with id 12345-67890?"
+      }
+    ],
+    "multiple_function_checker:wrong_count": [
+      {
+        "id": "live_multiple_8-4-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "multiple_function_checker:wrong_count",
+        "prompt_user": "how can i cook steak Indian style??"
+      },
+      {
+        "id": "live_multiple_11-4-3",
+        "test_category": "live_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "multiple_function_checker:wrong_count",
+        "prompt_user": "who is ji sung park?"
+      },
+      {
+        "id": "live_multiple_12-4-4",
+        "test_category": "live_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "multiple_function_checker:wrong_count",
+        "prompt_user": "You are a helpful API writer who can write APIs based on requirements."
+      },
+      {
+        "id": "live_multiple_17-4-9",
+        "test_category": "live_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "multiple_function_checker:wrong_count",
+        "prompt_user": "how to cook sikhae"
+      },
+      {
+        "id": "live_multiple_21-4-13",
+        "test_category": "live_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "multiple_function_checker:wrong_count",
+        "prompt_user": "\uc2a4\ud14c\uc774\ud06c \ub9cc\ub4dc\ub294 \ubc95 \uc54c\ub824\uc918"
+      }
+    ],
+    "parallel_function_checker_no_order:cannot_find_match": [
+      {
+        "id": "parallel_multiple_0",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'multiples': [100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295]. Expected one of [[3, 5]]."
+              ],
+              "sub_error_type": "value_error:list/tuple",
+              "model_output_item": {
+                "math_toolkit.sum_of_multiples": {
+                  "multiples": [
+                    100,
+                    105,
+                    110,
+                    115,
+                    120,
+                    125,
+                    130,
+                    135,
+                    140,
+                    145,
+                    150,
+                    155,
+                    160,
+                    165,
+                    170,
+                    175,
+                    180,
+                    185,
+                    190,
+                    195,
+                    200,
+                    205,
+                    210,
+                    215,
+                    220,
+                    225,
+                    230,
+                    235,
+                    240,
+                    245,
+                    250,
+                    255,
+                    260,
+                    265,
+                    270,
+                    275,
+                    280,
+                    285,
+                    290,
+                    295
+                  ],
+                  "lower_limit": 1,
+                  "upper_limit": 1000
+                }
+              },
+              "possible_answer_item": {
+                "math_toolkit.sum_of_multiples": {
+                  "lower_limit": [
+                    1
+                  ],
+                  "upper_limit": [
+                    1000
+                  ],
+                  "multiples": [
+                    [
+                      3,
+                      5
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'math_toolkit.sum_of_multiples' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "math_toolkit.product_of_primes": {
+                  "count": 5
+                }
+              },
+              "possible_answer_item": {
+                "math_toolkit.sum_of_multiples": {
+                  "lower_limit": [
+                    1
+                  ],
+                  "upper_limit": [
+                    1000
+                  ],
+                  "multiples": [
+                    [
+                      3,
+                      5
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "prompt_user": "Find the sum of all the multiples of 3 and 5 between 1 and 1000. Also find the product of the first five prime numbers."
+      },
+      {
+        "id": "parallel_multiple_4",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Function name 'integral' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "derivative": {
+                  "function": "x^2",
+                  "x": 1
+                }
+              },
+              "possible_answer_item": {
+                "integral": {
+                  "function": [
+                    "x**2",
+                    "lambda x : x**2"
+                  ],
+                  "a": [
+                    1.0
+                  ],
+                  "b": [
+                    5.0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'integral' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "derivative": {
+                  "function": "x^2",
+                  "x": 5
+                }
+              },
+              "possible_answer_item": {
+                "integral": {
+                  "function": [
+                    "x**2",
+                    "lambda x : x**2"
+                  ],
+                  "a": [
+                    1.0
+                  ],
+                  "b": [
+                    5.0
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "prompt_user": "Calculate the area under the curve from x=1 to x=5 for the function f(x)=x^2. And find the derivative at x=3."
+      },
+      {
+        "id": "parallel_multiple_9",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Missing required parameter: '_from'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "flight_book": {
+                  "airlines": "Acela Line",
+                  "from": "Seattle",
+                  "to": "Boston"
+                }
+              },
+              "possible_answer_item": {
+                "flight_book": {
+                  "_from": [
+                    "Seattle"
+                  ],
+                  "to": [
+                    "Boston"
+                  ],
+                  "airlines": [
+                    "American Airlines"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'flight_book' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "hotel_book": {
+                  "location": "Boston",
+                  "nights": 1
+                }
+              },
+              "possible_answer_item": {
+                "flight_book": {
+                  "_from": [
+                    "Seattle"
+                  ],
+                  "to": [
+                    "Boston"
+                  ],
+                  "airlines": [
+                    "American Airlines"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "prompt_user": "Book a flight from Seattle to Boston with American Airlines and book a hotel in Boston for 4 nights. "
+      },
+      {
+        "id": "parallel_multiple_10",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Unexpected parameter: 'artist'."
+              ],
+              "sub_error_type": "simple_function_checker:unexpected_param",
+              "model_output_item": {
+                "musical_ticket.buy": {
+                  "date": "2023-06-30",
+                  "show": "Mamma Mia",
+                  "artist": "Mamma Mia Music"
+                }
+              },
+              "possible_answer_item": {
+                "musical_ticket.buy": {
+                  "show": [
+                    "Mamma Mia"
+                  ],
+                  "date": [
+                    "2023-06-30"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'musical_ticket.buy' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "train_ticket.buy": {
+                  "date": "2023-06-30",
+                  "destination": "Chicago",
+                  "origin": "New York"
+                }
+              },
+              "possible_answer_item": {
+                "musical_ticket.buy": {
+                  "show": [
+                    "Mamma Mia"
+                  ],
+                  "date": [
+                    "2023-06-30"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "prompt_user": "Buy me a ticket to the Mamma Mia musical for next Friday, June 30th 2023, also get me a train ticket from New York to Chicago for the same day."
+      },
+      {
+        "id": "parallel_multiple_11",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Could not find a matching function among index [1] of model output for index 1 of possible answers.",
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'length': 25.0. Expected one of [2.0]."
+              ],
+              "sub_error_type": "value_error:others",
+              "model_output_item": {
+                "physics.magnetic_field": {
+                  "current": 0.5,
+                  "length": 25,
+                  "turnsPerMeter": 25
+                }
+              },
+              "possible_answer_item": {
+                "physics.magnetic_field": {
+                  "current": [
+                    0.5
+                  ],
+                  "turnsPerMeter": [
+                    25.0
+                  ],
+                  "length": [
+                    2.0
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "prompt_user": "What is the Electric field at 3m from a point charge with a value of 4C? Also, calculate the magnetic field for an electric current of 0.5A flowing through a solenoid having 25 turns per meter and a length of 2m."
+      }
+    ],
+    "value_error:others": [
+      {
+        "id": "live_multiple_42-16-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'include_uninitialized': True. Expected one of ['', False]."
+        ],
+        "error_type": "value_error:others",
+        "prompt_user": "can you list my kubernetes pods in the namespace cascade-sandbox?"
+      },
+      {
+        "id": "live_multiple_61-23-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'cinema_hall': 'Noida'. Expected one of ['', None]."
+        ],
+        "error_type": "value_error:others",
+        "prompt_user": "\nYou are an AI chatbot who helps users in providing information related to movies, cinema halls and booking movie tickets for them. \nYou need to ask the user to provide required parameters value if they are not giving it to you. \nAs a system bot, consider / calculate / default the movie date to current date (today's date) in India.\n"
+      },
+      {
+        "id": "live_multiple_96-42-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'include_hidden': True. Expected one of ['', False]."
+        ],
+        "error_type": "value_error:others",
+        "prompt_user": "Could you show me a list of all the '.data' files, including the ones in subdirectories?"
+      },
+      {
+        "id": "live_multiple_102-43-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'include_hidden': True. Expected one of ['', False]."
+        ],
+        "error_type": "value_error:others",
+        "prompt_user": "Could you show me all the files with the '.json' extension in our current project directory?"
+      },
+      {
+        "id": "live_multiple_122-46-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'leading_object_velocity': -100.0. Expected one of [30.0]."
+        ],
+        "error_type": "value_error:others",
+        "prompt_user": "Can you tell me how long it will take for my car to collide with the vehicle in front if I'm going at 50 meters per second, my acceleration is -2 meters per second squared, the leading vehicle is traveling at 30 meters per second with an acceleration of -1 meter per second squared, and the initial distance between us is 100 meters?"
+      }
+    ],
+    "simple_function_checker:wrong_func_name": [
+      {
+        "id": "live_multiple_2-1-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Function name 'uber.ride' not found in model output."
+        ],
+        "error_type": "simple_function_checker:wrong_func_name",
+        "prompt_user": "T\u00f4i c\u1ea7n m\u1ed9t chuy\u1ebfn xe Uber lo\u1ea1i 'Plus' t\u1eeb \u0111\u1ecba ch\u1ec9 '2150 Shattuck Ave, Berkeley, CA' v\u00e0 t\u00f4i c\u00f3 th\u1ec3 ch\u1edd t\u1ed1i \u0111a 10 ph\u00fat."
+      },
+      {
+        "id": "live_multiple_9-4-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Function name 'HNA_WQA.search' not found in model output."
+        ],
+        "error_type": "simple_function_checker:wrong_func_name",
+        "prompt_user": "what is Imjin war"
+      },
+      {
+        "id": "live_multiple_13-4-5",
+        "test_category": "live_multiple",
+        "error": [
+          "Function name 'OpenWeatherMap.get_current_weather' not found in model output."
+        ],
+        "error_type": "simple_function_checker:wrong_func_name",
+        "prompt_user": "I'm planning a camping trip to Big Sur, and I need to know the current weather conditions there. Could you provide me with the weather information for Big Sur, including the temperature in Fahrenheit? Use Santa Cruz as the exact city location."
+      },
+      {
+        "id": "live_multiple_14-4-6",
+        "test_category": "live_multiple",
+        "error": [
+          "Function name 'ControlAppliance.execute' not found in model output."
+        ],
+        "error_type": "simple_function_checker:wrong_func_name",
+        "prompt_user": "\ub2e4\uc6a9\ub3c4\uc2e4, \ud1b5\ub3cc\uc774, \uc911\uc9c0. Could you execute this command to stop the washing machine named '\ud1b5\ub3cc\uc774' in the laundry room?"
+      },
+      {
+        "id": "live_multiple_16-4-8",
+        "test_category": "live_multiple",
+        "error": [
+          "Function name 'HNA_NEWS.search' not found in model output."
+        ],
+        "error_type": "simple_function_checker:wrong_func_name",
+        "prompt_user": "\ucd5c\uadfc \ubc15\uc9c0\uc131\uc5d0 \uad00\ud55c \ub274\uc2a4\ub97c \ucc3e\uc544\uc918."
+      }
+    ],
+    "parallel_function_checker_no_order:wrong_count": [
+      {
+        "id": "parallel_multiple_2",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "prompt_user": "Find the area and perimeter of a circle with a radius of 5 and also find the circumference of a circle with diameter of 10."
+      },
+      {
+        "id": "parallel_multiple_14",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "prompt_user": "Give me the population size of tigers in Bangladesh and India for the last 5 years. Also provide the projected population size of tigers in Nepal and Malaysia for the next 10 years."
+      },
+      {
+        "id": "parallel_multiple_21",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "prompt_user": "Use the data from dataset.csv file and fit a linear regression model to predict future sales by setting x=data['sales'] and y=data['future_sales']. Additionally, calculate and return the residuals."
+      },
+      {
+        "id": "parallel_multiple_31",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "prompt_user": "Find how many cases and the judge handling a specific lawsuit for Pacific Gas and Electric and Tesla Inc."
+      },
+      {
+        "id": "parallel_multiple_32",
+        "test_category": "parallel_multiple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "prompt_user": "Get temperature and humidity forecast for Boston, USA and precipitation forecast for Rome, Italy for next 10 days."
+      }
+    ],
+    "simple_function_checker:missing_optional": [
+      {
+        "id": "live_multiple_23-5-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Optional parameter 'size' not provided and not marked as optional."
+        ],
+        "error_type": "simple_function_checker:missing_optional",
+        "prompt_user": "Do you have any red shoes in size 8?"
+      },
+      {
+        "id": "live_multiple_53-22-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Optional parameter 'sizes' not provided and not marked as optional."
+        ],
+        "error_type": "simple_function_checker:missing_optional",
+        "prompt_user": "The Requirement Extractor is designed to interpret and process multiple user queries in a single input, especially in the context of inventory management and product information."
+      },
+      {
+        "id": "live_multiple_70-30-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Optional parameter 'topic' not provided and not marked as optional."
+        ],
+        "error_type": "simple_function_checker:missing_optional",
+        "prompt_user": "Provide me with the documentation links and usage instructions for troubleshooting in DartFX?"
+      },
+      {
+        "id": "live_multiple_75-34-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Optional parameter 'host' not provided and not marked as optional."
+        ],
+        "error_type": "simple_function_checker:missing_optional",
+        "prompt_user": "I'd like to set up a connection to our new PostgreSQL server using the nickname 'PrimaryDB'. The host is 'plgah.ca' and the port is the default one. The database name will be 'maindb', with admin username and a password '12341234'."
+      },
+      {
+        "id": "live_multiple_83-38-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Optional parameter 'type' not provided and not marked as optional."
+        ],
+        "error_type": "simple_function_checker:missing_optional",
+        "prompt_user": "List all PostgreSQL servers from our environment?"
+      }
+    ],
+    "simple_function_checker:wrong_count": [
+      {
+        "id": "live_simple_1-1-0",
+        "test_category": "live_simple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "simple_function_checker:wrong_count",
+        "prompt_user": "I want to see the star history of ShishirPatil/gorilla and gorilla-llm/gorilla-cli, with the timelines aligned, so that I can more clearly observe the rate of change from their initial releases."
+      },
+      {
+        "id": "live_simple_22-5-0",
+        "test_category": "live_simple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "simple_function_checker:wrong_count",
+        "prompt_user": "I need Whopper also known old folks as the burger."
+      },
+      {
+        "id": "live_simple_23-5-1",
+        "test_category": "live_simple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "simple_function_checker:wrong_count",
+        "prompt_user": "Order me pizza"
+      },
+      {
+        "id": "live_simple_25-5-3",
+        "test_category": "live_simple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "simple_function_checker:wrong_count",
+        "prompt_user": "I've changed my mind, can I get a greens instead of what I previously ordered?"
+      },
+      {
+        "id": "live_simple_29-7-2",
+        "test_category": "live_simple",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "error_type": "simple_function_checker:wrong_count",
+        "prompt_user": "I want to go to McDonald's and buy a pizza."
+      }
+    ],
+    "simple_function_checker:missing_required": [
+      {
+        "id": "live_multiple_4-2-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Missing required parameter: 'type'."
+        ],
+        "error_type": "simple_function_checker:missing_required",
+        "prompt_user": "T\u00ecm chuy\u1ebfn xe cho t\u00f4i t\u1eeb H\u00e0 N\u1ed9i lo\u1ea1i Plus trong 10 ph\u00fat n\u1eefa. Address: 123 Hanoi Street"
+      },
+      {
+        "id": "live_multiple_189-83-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Missing required parameter: 'method'."
+        ],
+        "error_type": "simple_function_checker:missing_required",
+        "prompt_user": "\"input\": \"A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions with the help of some tools.\\nUSER: I'm troubleshooting some requests, so can you help me send a POST request to https://httpbin.org/post with the header \\\"Content-Type: application/json\\\" and the data '{\\\"name\\\": \\\"John Doe\\\", \\\"email\\\": \\\"john.doe@example.com\\\"}'? Let me know the response details.\\nASSISTANT Thought: \""
+      },
+      {
+        "id": "live_multiple_210-91-4",
+        "test_category": "live_multiple",
+        "error": [
+          "Missing required parameter: 'experience_or_education_type'."
+        ],
+        "error_type": "simple_function_checker:missing_required",
+        "prompt_user": "detail experience in freelance at pingfest"
+      },
+      {
+        "id": "live_multiple_218-94-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Missing required parameter: 'perPage'."
+        ],
+        "error_type": "simple_function_checker:missing_required",
+        "prompt_user": "Get the sensor reading for temperature on the last 3600 seconds for my network L_579838452023959405"
+      },
+      {
+        "id": "live_multiple_222-96-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Missing required parameter: 'type'."
+        ],
+        "error_type": "simple_function_checker:missing_required",
+        "prompt_user": "Could you arrange for a comfortable Uber ride for me from 456 Elm St, Springville, IL with a maximum wait time of 10 minutes?"
+      }
+    ],
+    "type_error:simple": [
+      {
+        "id": "live_multiple_0-0-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Incorrect type for parameter 'new_preferences'. Expected type dict, got str. Parameter value: 'boiling hot'."
+        ],
+        "error_type": "type_error:simple",
+        "prompt_user": "update my latte to a large size with coconut milk and make it extra sweet? make it served 'boiling hot' as the special request. The drink id is 'latte'"
+      },
+      {
+        "id": "live_multiple_1-0-1",
+        "test_category": "live_multiple",
+        "error": [
+          "Incorrect type for parameter 'new_preferences'. Expected type dict, got str. Parameter value: 'no sugar'."
+        ],
+        "error_type": "type_error:simple",
+        "prompt_user": "You are an agent that is used for ordering food on your customers behalf using your functions"
+      },
+      {
+        "id": "live_simple_40-17-0",
+        "test_category": "live_simple",
+        "error": [
+          "Incorrect type for parameter 'body'. Expected type dict, got str. Parameter value: 'Air_CLEAN_mode'."
+        ],
+        "error_type": "type_error:simple",
+        "prompt_user": "I'd like to start the air purifying function in my living room, please set the air conditioner to 'AIR_CLEAN' mode with strongest wind strength, with monitoring."
+      },
+      {
+        "id": "live_simple_41-17-1",
+        "test_category": "live_simple",
+        "error": [
+          "Incorrect type for parameter 'body'. Expected type dict, got str. Parameter value: \"{'body': 'Air conditioner'}\"."
+        ],
+        "error_type": "type_error:simple",
+        "prompt_user": "Switch air conditioner to air dry mode with a medium wind strength"
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "test_category": "live_simple",
+        "error": [
+          "Incorrect type for parameter 'body'. Expected type dict, got str. Parameter value: '\uc81c\uc2b5 \ubaa8\ub4dc\ub85c \uc124\uc815\ud558\uae30 \uc704\ud55c LG ThinQ \uc5d0\uc5b4\ucee8\uc758 \uc124\uc815 \uc635\uc158.'."
+        ],
+        "error_type": "type_error:simple",
+        "prompt_user": "\uc9d1\uc5d0 \uc788\ub294 LG ThinQ \uc5d0\uc5b4\ucee8\uc744 \uc81c\uc2b5 \ubaa8\ub4dc\ub85c \uc124\uc815\ud558\uace0 \uc2f6\uc5b4\uc694. \ubc14\ub78c \uc138\uae30\ub294 \uc911\uac04\uc73c\ub85c \ud558\uace0, \ubaa9\ud45c \uc628\ub3c4\ub294 22\ub3c4\ub85c \uc124\uc815\ud574 \uc8fc\uc138\uc694."
+      }
+    ],
+    "value_error:list/tuple": [
+      {
+        "id": "live_multiple_59-22-6",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'sizes': ['small']. Expected one of [['S']]."
+        ],
+        "error_type": "value_error:list/tuple",
+        "prompt_user": "The Requirement Extractor is designed to interpret and process multiple user queries in a single input, especially in the context of inventory management and product information."
+      },
+      {
+        "id": "live_multiple_148-58-2",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'metrics': ['temperature', 'humidity', 'co2']. Expected one of ['', []]."
+        ],
+        "error_type": "value_error:list/tuple",
+        "prompt_user": "Can you retrieve the most recent readings for each metric from the sensors in my organization? Let's limit the results to 10 entries per page."
+      },
+      {
+        "id": "live_multiple_151-58-5",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'metrics': ['temperature', 'humidity', 'pressure']. Expected one of ['', []]."
+        ],
+        "error_type": "value_error:list/tuple",
+        "prompt_user": "I need to see the latest readings from our sensors. Can you provide the most recent data for each metric from each sensor, limiting the result to 10 entries per page?"
+      },
+      {
+        "id": "live_multiple_155-58-9",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'metrics': ['temperature', 'humidity', 'pressure']. Expected one of ['', []]."
+        ],
+        "error_type": "value_error:list/tuple",
+        "prompt_user": "Could you retrieve the most recent sensor readings for each metric, organized by the sensor's serial number, with a limit of 50 entries per page?"
+      },
+      {
+        "id": "live_multiple_909-188-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Invalid value for parameter 'tags': ['TravelHistory']. Expected one of [['Taj Mahal', 'India', 'architecture']]."
+        ],
+        "error_type": "value_error:list/tuple",
+        "prompt_user": "Verify if there's a YouTube video titled 'The Secrets of the Taj Mahal' published by 'TravelHistory' with tags including 'Taj Mahal', 'India', and 'architecture'?"
+      }
+    ],
+    "simple_function_checker:unexpected_param": [
+      {
+        "id": "live_multiple_85-38-2",
+        "test_category": "live_multiple",
+        "error": [
+          "Unexpected parameter: 'password'."
+        ],
+        "error_type": "simple_function_checker:unexpected_param",
+        "prompt_user": "I need to add a new Rich Data Services server for mobile telecommunications to our environment. The server should be identified as 'primary_db_server', and let's use '192.168.0.5' as the host. Oh, and here's the API key to use: '1234123'."
+      },
+      {
+        "id": "live_multiple_99-42-3",
+        "test_category": "live_multiple",
+        "error": [
+          "Unexpected parameter: 'host'."
+        ],
+        "error_type": "simple_function_checker:unexpected_param",
+        "prompt_user": "Check a connection to the server with the nickname 'pg1' ?"
+      },
+      {
+        "id": "live_multiple_100-42-4",
+        "test_category": "live_multiple",
+        "error": [
+          "Unexpected parameter: 'host'."
+        ],
+        "error_type": "simple_function_checker:unexpected_param",
+        "prompt_user": "Could you establish a connection to the server nicknamed 'text01', and let me know if it's successful?"
+      },
+      {
+        "id": "live_multiple_101-42-5",
+        "test_category": "live_multiple",
+        "error": [
+          "Unexpected parameter: 'host'."
+        ],
+        "error_type": "simple_function_checker:unexpected_param",
+        "prompt_user": "Establish a connection to the server with the nickname 'SQL01' exactly 60 seconds?"
+      },
+      {
+        "id": "live_multiple_436-142-2",
+        "test_category": "live_multiple",
+        "error": [
+          "Unexpected parameter: 'pickup_location'."
+        ],
+        "error_type": "simple_function_checker:unexpected_param",
+        "prompt_user": "Check for available rental cars in Portland, OR, from April 22, starting at 10:00 AM until April 27, 2023?"
+      }
+    ],
+    "type_error:nested": [
+      {
+        "id": "live_simple_85-46-0",
+        "test_category": "live_simple",
+        "error": [
+          "Nested type checking failed for parameter 'coordinates'. Expected outer type array with inner type <class 'float'>. Parameter value: [{'latitude': 37.8715, 'longitude': -122.273}, {'latitude': 37.8715, 'longitude': -122.273}]."
+        ],
+        "error_type": "type_error:nested",
+        "prompt_user": "Could you tell me the current temperature in Berkeley using latitude 37.8715 and longitude -122.2730?"
+      },
+      {
+        "id": "live_simple_116-72-0",
+        "test_category": "live_simple",
+        "error": [
+          "Nested type checking failed for parameter 'numbers_list'. Expected outer type array with inner type <class 'float'>. Parameter value: [133, 34]."
+        ],
+        "error_type": "type_error:nested",
+        "prompt_user": "What is the sum of 133 and 34?"
+      },
+      {
+        "id": "simple_python_13",
+        "test_category": "simple_python",
+        "error": [
+          "Nested type checking failed for parameter 'interval'. Expected outer type array with inner type <class 'float'>. Parameter value: [1, 3]."
+        ],
+        "error_type": "type_error:nested",
+        "prompt_user": "Calculate the area under the curve y=x^2 from x=1 to x=3."
+      },
+      {
+        "id": "simple_python_82",
+        "test_category": "simple_python",
+        "error": [
+          "Nested type checking failed for parameter 'numbers'. Expected outer type array with inner type <class 'float'>. Parameter value: [12, 15, 18, 20, 21, 26, 30]."
+        ],
+        "error_type": "type_error:nested",
+        "prompt_user": "Calculate the average of list of integers [12, 15, 18, 20, 21, 26, 30]."
+      },
+      {
+        "id": "simple_python_87",
+        "test_category": "simple_python",
+        "error": [
+          "Nested type checking failed for parameter 'list'. Expected outer type array with inner type <class 'float'>. Parameter value: [5, 3, 4, 1, 2]."
+        ],
+        "error_type": "type_error:nested",
+        "prompt_user": "Sort the list [5, 3, 4, 1, 2] in ascending order."
+      }
+    ],
+    "value_error:dict_key": [
+      {
+        "id": "live_simple_134-87-0",
+        "test_category": "live_simple",
+        "error": [
+          "Unexpected dict key parameter: 'url'.",
+          "Missing dict key parameter: 'limit'."
+        ],
+        "error_type": "value_error:dict_key",
+        "prompt_user": "Could you retrieve the Insights Groups Information for the nodes from the following URL: 'https://api.insights.com/groups'? I'd like to see a maximum of 20 results, sorted in descending order."
+      },
+      {
+        "id": "live_simple_165-98-0",
+        "test_category": "live_simple",
+        "error": [
+          "Unexpected dict key parameter: 'type'.",
+          "Missing dict key parameter: 'name'."
+        ],
+        "error_type": "value_error:dict_key",
+        "prompt_user": "You are a top-tier algorithm for extracting information from text. Only extract information that is relevant to the provided text. If no information is relevant, use the schema and output an empty list where appropriate.\n\nUse information about the person from the given user input."
+      },
+      {
+        "id": "live_simple_189-114-0",
+        "test_category": "live_simple",
+        "error": [
+          "Unexpected dict key parameter: 'nick_name'."
+        ],
+        "error_type": "value_error:dict_key",
+        "prompt_user": "You are a top-tier algorithm for extracting information from text. Only extract information that is relevant to the provided text. If no information is relevant, use the schema and output an empty list where appropriate."
+      }
+    ],
+    "value_error:list_dict_count": [
+      {
+        "id": "live_multiple_121-46-0",
+        "test_category": "live_multiple",
+        "error": [
+          "Wrong number of dictionaries in the list."
+        ],
+        "error_type": "value_error:list_dict_count",
+        "prompt_user": "Could you determine the distance to the closest leading object for our vehicle? Here's the data: our car's position is at 10.5 meters laterally and 50 meters longitudinally, with an orientation of 30 degrees. The lane we're in has an ID of 'L123' and it's a regular type. We've detected several objects, but the closest has a bounding box with x coordinate 60.2 meters and y coordinate 12.3 meters."
+      }
+    ]
+  }
+}

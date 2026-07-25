@@ -1,0 +1,46 @@
+{
+  "primary": {
+    "source": "skill_fallback (xLAM unavailable)",
+    "n": 8000,
+    "seed": 42,
+    "counts": {
+      "simple": 2800,
+      "multiple": 2000,
+      "parallel": 1600,
+      "parallel_multiple": 1600
+    },
+    "path": "training/data/llama32_xlam_primary_sft.jsonl"
+  },
+  "secondary": {
+    "source": "failmode_synthetic",
+    "n": 3000,
+    "seed": 43,
+    "mix": {
+      "tool_selection": 0.18,
+      "multiple": 0.1,
+      "parallel_count": 0.16,
+      "parallel_multiple_count": 0.12,
+      "required_args": 0.12,
+      "optional_discipline": 0.14,
+      "type_fidelity": 0.08,
+      "exact_value_copy": 0.1
+    },
+    "counts": {
+      "parallel_multiple_count": 360,
+      "exact_value_copy": 300,
+      "parallel_count": 480,
+      "tool_selection": 540,
+      "multiple": 300,
+      "optional_discipline": 420,
+      "required_args": 360,
+      "type_fidelity": 240
+    },
+    "path": "training/data/llama32_failmode_secondary_sft.jsonl"
+  },
+  "combined": {
+    "n": 11000,
+    "path": "training/data/llama32_sft_combined.jsonl",
+    "format": "BFCL python prompting [func(arg=val), ...]",
+    "model_target": "meta-llama/Llama-3.2-3B-Instruct"
+  }
+}

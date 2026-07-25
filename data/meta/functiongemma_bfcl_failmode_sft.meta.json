@@ -1,0 +1,26 @@
+{
+  "n": 3000,
+  "seed": 7,
+  "mix": {
+    "tool_selection": 0.18,
+    "multiple": 0.1,
+    "parallel_count": 0.16,
+    "parallel_multiple_count": 0.12,
+    "required_args": 0.12,
+    "optional_discipline": 0.14,
+    "type_fidelity": 0.08,
+    "exact_value_copy": 0.1
+  },
+  "counts": {
+    "tool_selection": 540,
+    "required_args": 360,
+    "type_fidelity": 240,
+    "parallel_multiple_count": 360,
+    "optional_discipline": 420,
+    "parallel_count": 480,
+    "multiple": 300,
+    "exact_value_copy": 300
+  },
+  "based_on_baseline_error_priorities": true,
+  "out": "/home/nikhil/gorilla/training/data/functiongemma_bfcl_failmode_sft.jsonl"
+}

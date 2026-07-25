@@ -1,0 +1,10 @@
+{
+  "n_dialogs": 800,
+  "n_rows": 2091,
+  "rejected": 0,
+  "reject_reasons": {},
+  "attempts": 800,
+  "seed": 21,
+  "out": "/home/nikhil/gorilla/training/data/qwen3_multiturn_checked_sft.jsonl",
+  "note": "Checker-filtered synthetic; BFCL APIs only; no BFCL test prompts"
+}

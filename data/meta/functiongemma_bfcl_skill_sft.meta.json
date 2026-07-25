@@ -1,0 +1,42 @@
+{
+  "n": 2400,
+  "seed": 42,
+  "mix_requested": {
+    "simple": 0.3,
+    "multiple": 0.25,
+    "parallel": 0.2,
+    "parallel_multiple": 0.15,
+    "optional_discipline": 0.1
+  },
+  "counts": {
+    "multiple": 600,
+    "optional_discipline": 240,
+    "parallel": 480,
+    "parallel_multiple": 360,
+    "simple": 538,
+    "simple_optional": 182
+  },
+  "tool_names": [
+    "book.search",
+    "calendar.create_event",
+    "email.send",
+    "geometry.triangle_area",
+    "github.star_repo",
+    "maps.route",
+    "math.factorial",
+    "math.product_of_primes",
+    "math.sum_of_multiples",
+    "shop.update_drink",
+    "spotify.play",
+    "stocks.get_price",
+    "translate.text",
+    "users.get_profile",
+    "weather.get_forecast"
+  ],
+  "notes": [
+    "Synthetic BFCL-skill data; prompts/tools are NOT from BFCL test sets.",
+    "optional_discipline forces gold to omit unused optional params.",
+    "Domains avoid OpenFunctions aws.*/gcloud.* concentration."
+  ],
+  "out": "/home/nikhil/gorilla/training/data/functiongemma_bfcl_skill_sft.jsonl"
+}

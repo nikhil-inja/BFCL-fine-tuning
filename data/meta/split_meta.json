@@ -1,0 +1,29 @@
+{
+  "source": "/home/nikhil/gorilla/openfunctions/openfunctions-v1/gorilla_openfunctions_v1_train.json",
+  "seed": 42,
+  "raw_rows": 12125,
+  "converted_rows": 5704,
+  "failed_rows": 6421,
+  "parse_failed_rows": 858,
+  "quality_filtered_rows": 5563,
+  "drop_reasons": {
+    "undeclared params": 2033,
+    "called function not in tool list": 1698,
+    "undeclared params on empty schema": 1569,
+    "exception": 858,
+    "missing required params": 203,
+    "url-like value in non-url param": 60
+  },
+  "filters": [
+    "no auto-require-all-properties",
+    "repair RapidAPI nested params",
+    "drop undeclared params",
+    "drop missing required params",
+    "drop url-like values in non-url params",
+    "drop calls to unknown tools"
+  ],
+  "sft_rows": 5704,
+  "rl_rows": 0,
+  "sft_path": "/home/nikhil/gorilla/training/data/functiongemma_sft.jsonl",
+  "rl_path": "/home/nikhil/gorilla/training/data/functiongemma_rl.jsonl"
+}

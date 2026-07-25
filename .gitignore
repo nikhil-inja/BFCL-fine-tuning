@@ -1,0 +1,32 @@
+# Secrets / local machine
+runpod_ssh*
+*.pem
+.env
+.env.*
+**/credentials*
+**/hf_token*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Large / regenerable artifacts (keep samples + meta only)
+data/*.jsonl
+!data/samples/
+checkpoints/
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

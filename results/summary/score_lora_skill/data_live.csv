@@ -1,0 +1,2 @@
+Rank,Model,Live Overall Acc,AST Summary,Python Simple AST,Python Multiple AST,Python Parallel AST,Python Parallel Multiple AST,Irrelevance Detection,Relevance Detection
+1,FunctionGemma-270m-it (FC),25.76%,N/A,32.17%,25.17%,N/A,N/A,N/A,N/A

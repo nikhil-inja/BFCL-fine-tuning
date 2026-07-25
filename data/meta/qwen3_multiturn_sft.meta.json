@@ -1,0 +1,7 @@
+{
+  "n_rows": 3286,
+  "n_dialogs": 1200,
+  "seed": 11,
+  "out": "/home/nikhil/gorilla/training/data/qwen3_multiturn_sft.jsonl",
+  "note": "Expanded per assistant turn; BFCL python prompting + tool results"
+}

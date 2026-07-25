@@ -1,0 +1,9 @@
+track,run_id,run_label,model,overall_acc,non_live_ast_acc,live_acc,live_simple,live_multiple,nonlive_simple,nonlive_multiple,nonlive_parallel,nonlive_parallel_multiple,multi_turn_acc,multi_turn_base,latency_mean_s
+functiongemma,score_baseline,FunctionGemma-270m baseline,FunctionGemma-270m-it (FC),6.29%,N/A,25.76%,32.56%,25.07%,N/A,60.50%,36.50%,30.50%,0.00%,N/A,2.17
+functiongemma,score_full,FunctionGemma-270m full FT (OpenFunctions),FunctionGemma-270m-it (FC),2.04%,N/A,9.77%,20.93%,7.41%,N/A,21.00%,9.00%,3.00%,0.00%,N/A,22.95
+functiongemma,score_lora_skill,FunctionGemma-270m LoRA skill-synthetic,FunctionGemma-270m-it (FC),6.29%,N/A,25.76%,32.17%,25.17%,N/A,60.00%,36.00%,31.50%,0.00%,N/A,2.25
+functiongemma,score_lora_failmode,FunctionGemma-270m LoRA failmode,FunctionGemma-270m-it (FC),6.26%,N/A,25.83%,32.95%,25.07%,N/A,59.00%,36.50%,30.50%,0.00%,N/A,2.24
+qwen3,score_qwen3_4b_baseline,Qwen3-4B single-turn baseline,Qwen3-4B-Instruct-2507 (Prompt),14.79%,N/A,73.06%,78.29%,74.55%,N/A,91.00%,87.50%,89.50%,0.00%,N/A,9.03
+qwen3,score_qwen3_4b_mt_baseline,Qwen3-4B multi-turn baseline @8k,Qwen3-4B-Instruct-2507 (Prompt),1.16%,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,N/A,3.88%,15.50%,17.79
+qwen3,score_qwen3_4b_mt_baseline_32k,Qwen3-4B multi-turn baseline @32k,Qwen3-4B-Instruct-2507 (Prompt),1.80%,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,N/A,6.00%,24.00%,30.85
+qwen3,score_qwen3_4b_mt_lora,Qwen3-4B multi-turn LoRA merged @32k,Qwen3-4B-Instruct-2507 (Prompt),1.65%,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,N/A,5.50%,22.00%,33.31

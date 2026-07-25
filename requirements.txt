@@ -1,0 +1,10 @@
+# Core training stack used for SFT / LoRA scripts in this repo.
+# Install a CUDA-matched torch build first for your machine, then:
+#   pip install -r requirements.txt
+torch
+transformers>=4.51,<5
+datasets
+accelerate
+peft
+trl
+protobuf>=5,<8
